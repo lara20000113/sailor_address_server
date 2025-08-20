@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration status="info">
+    <!--全局参数 -->
+    <Properties>
+        <Property name="pattern">%d [%thread] %-5level [%F:%L] %XMDT %msg%n%ex</Property>
+        <Property name="logDir">/opt/logs/logs</Property>
+    </Properties>
+    <appenders>
+        <!--异步磁盘appender，默认按天&按1024M文件大小切分日志，默认最多保留72个日志文件，默认为noblocking写日志模式-->
+        <!--滚动数量是总的日志切分文件个数-->
+        <XMDFile name="log_info_file"
+                 fileName="info.log"
+                 timeBasedTriggeringInterval="1"
+                 xmdFilePath="${logDir}"
+                 addAppkeyToFilePath="true"
+                 rolloverMax="72"
+                 includeLocation="true"
+                 sizeBasedTriggeringSize="1024M">
+            <PatternLayout pattern="${pattern}" />
+        </XMDFile>
+        <!--ERROR日志单独输出到一个文件-->
+        <XMDFile name="log_error_file"
+                 fileName="error.log"
+                 xmdFilePath="${logDir}"
+                 addAppkeyToFilePath="true"
+                 includeLocation="true"
+                 timeBasedTriggeringInterval="1"
+                 rolloverMax="72"
+                 sizeBasedTriggeringSize="1024M">
+            <ThresholdFilter level="error" onMatch="ACCEPT" onMismatch="DENY"/>
+            <PatternLayout pattern="${pattern}" />
+        </XMDFile>
+
+        <CatAppender name="catAppender"/>
+
+        <!--异步日志上报远程配置-->
+        <!-- 如果期望将上报日志从 异步 改为 同步，容忍同步时延，避免丢失，请修改blocking=true参数 -->
+        <AsyncScribe name="ScribeAppender" blocking="true">
+            <!-- 在指定日志名方面，scribeCategory 和 appkey 两者至少存在一种，且 scribeCategory 高于 appkey。-->
+            <!-- <Property name="scribeCategory">data_update_test_lc</Property> -->
+            <Property name="checkLoss">true</Property> <!--该标记表示是否开启丢失率检测，true为开启，false为不开启，默认为false-->
+            <LcLayout/>
+        </AsyncScribe>
+
+        <AsyncScribe name="User_Change_Log_Data_Report" blocking="false">
+            <Property name="scribeCategory">sailortrade.address.user.change.log.data.report</Property>
+            <Property name="checkLoss">false</Property>
+            <LcLayout/>
+            <!--            <PatternLayout pattern="%d{DEFAULT} %t %-5p (%C{1}:%L) - %m%n%ex" charset="UTF-8"/>-->
+        </AsyncScribe>
+
+        <!--服务启动耗时统计-->
+        <XFrameAppender name="xframeAppender">
+            <ThresholdFilter level="trace" onMatch="ACCEPT" onMismatch="DENY"/>
+        </XFrameAppender>
+
+    </appenders>
+
+    <loggers>
+        <logger name="com.meituan" level="info"/>
+
+        <logger name="org.springframework" level="info"/>
+
+        <logger name="org.springframework.beans.factory.support.DefaultListableBeanFactory" level="trace" additivity="false" >
+            <appender-ref ref="xframeAppender"/>
+        </logger>
+
+        <logger name="User_Change_Log_Data_Report_Logger" level="info" additivity="false">
+            <appender-ref ref="User_Change_Log_Data_Report"/>
+            <appender-ref ref="log_info_file"/>
+        </logger>
+
+        <root level="info">
+            <AppenderRef ref="log_info_file" />
+            <AppenderRef ref="log_error_file" />
+            <appender-ref ref="ScribeAppender"/>
+            <appender-ref ref="catAppender"/>
+        </root>
+    </loggers>
+</configuration>

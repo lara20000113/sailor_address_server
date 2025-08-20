@@ -1,0 +1,8 @@
+#日志配置
+logging:
+  level.com.keetapp.sailortrade.address.server.mapper: debug # 打印mybatis的sql日志
+
+zebra:
+  jdbcRef: sailortrade_usercenter_test #TODO 替换为自己 dev 环境的 jdbcRef
+
+

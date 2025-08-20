@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.sankuai.sailortrade.address.dao.mapper.UserAddressSnapshotMapper">
+
+    <resultMap id="BaseResultMap" type="com.sankuai.sailortrade.address.dao.domain.UserAddressSnapshot">
+        <id column="id" property="id"/>
+        <result column="address_snapshot_code" property="addressSnapshotCode"/>
+        <result column="address_id" property="addressId"/>
+        <result column="user_id" property="userId"/>
+        <result column="name" property="name"/>
+        <result column="gender_id" property="genderId"/>
+        <result column="inter_code" property="interCode"/>
+        <result column="address_name" property="addressName"/>
+        <result column="house_number" property="houseNumber"/>
+        <result column="latitude" property="latitude"/>
+        <result column="longitude" property="longitude"/>
+        <result column="address_source" property="addressSource"/>
+        <result column="admin_list" property="adminList"/>
+        <result column="international" property="international"/>
+        <result column="extra" property="extra"/>
+        <result column="struct_type" property="structType"/>
+        <result column="address_location_encrypt" property="addressLocationEncrypt"/>
+        <result column="building_number_encrypt" property="buildingNumberEncrypt"/>
+        <result column="unit_number_encrypt" property="unitNumberEncrypt"/>
+        <result column="phone_encrypt" property="phoneEncrypt"/>
+        <result column="address_detail" property="addressDetail"/>
+        <result column="valid" property="valid"/>
+        <result column="ctime" property="ctime"/>
+        <result column="utime" property="utime"/>
+        <result column="biz_line" jdbcType="VARCHAR" property="bizLine"/>
+        <result column="customer_type" jdbcType="TINYINT" property="customerType"/>
+        <result column="region" jdbcType="VARCHAR" property="region"/>
+        <result column="details_v2_encrypt" jdbcType="VARCHAR" property="detailsV2Encrypt"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id
+        , address_snapshot_code, address_id, user_id, name, gender_id, inter_code, address_name, house_number, latitude,
+        longitude, address_source, admin_list, international, extra, struct_type, address_location_encrypt,
+        building_number_encrypt, unit_number_encrypt, phone_encrypt, address_detail, valid, ctime, utime, biz_line, customer_type, region, details_v2_encrypt
+    </sql>
+
+    <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.sankuai.sailortrade.address.dao.domain.UserAddressSnapshot" useGeneratedKeys="true">
+        INSERT INTO user_address_snapshot
+        (address_snapshot_code, address_id, user_id, name, gender_id, inter_code, address_name, house_number, latitude,
+         longitude, address_source, admin_list, international, extra, struct_type, address_location_encrypt,
+         building_number_encrypt, unit_number_encrypt, phone_encrypt, address_detail, valid, ctime, utime, biz_line, customer_type,
+        region, details_v2_encrypt)
+        VALUES (#{addressSnapshotCode}, #{addressId}, #{userId}, #{name}, #{genderId}, #{interCode}, #{addressName},
+                #{houseNumber}, #{latitude}, #{longitude}, #{addressSource}, #{adminList}, #{international}, #{extra},
+                #{structType}, #{addressLocationEncrypt}, #{buildingNumberEncrypt}, #{unitNumberEncrypt},
+                #{phoneEncrypt}, #{addressDetail}, #{valid}, #{ctime}, #{utime}, #{bizLine}, #{customerType},
+        #{region}, #{detailsV2Encrypt})
+    </insert>
+
+    <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.sankuai.sailortrade.address.dao.domain.UserAddressSnapshot" useGeneratedKeys="true">
+        INSERT INTO user_address_snapshot
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="addressSnapshotCode != null">address_snapshot_code,</if>
+            <if test="addressId != null">address_id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="name != null">name,</if>
+            <if test="genderId != null">gender_id,</if>
+            <if test="interCode != null">inter_code,</if>
+            <if test="addressName != null">address_name,</if>
+            <if test="houseNumber != null">house_number,</if>
+            <if test="latitude != null">latitude,</if>
+            <if test="longitude != null">longitude,</if>
+            <if test="addressSource != null">address_source,</if>
+            <if test="adminList != null">admin_list,</if>
+            <if test="international != null">international,</if>
+            <if test="extra != null">extra,</if>
+            <if test="structType != null">struct_type,</if>
+            <if test="addressLocationEncrypt != null">address_location_encrypt,</if>
+            <if test="buildingNumberEncrypt != null">building_number_encrypt,</if>
+            <if test="unitNumberEncrypt != null">unit_number_encrypt,</if>
+            <if test="phoneEncrypt != null">phone_encrypt,</if>
+            <if test="addressDetail != null">address_detail,</if>
+            <if test="valid != null">valid,</if>
+            <if test="ctime != null">ctime,</if>
+            <if test="utime != null">utime,</if>
+            <if test="bizLine != null">biz_line,</if>
+            <if test="customerType != null">customer_type,</if>
+            <if test="region != null">region,</if>
+            <if test="detailsV2Encrypt != null">details_v2_encrypt,</if>
+        </trim>
+        VALUES
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="addressSnapshotCode != null">#{addressSnapshotCode},</if>
+            <if test="addressId != null">#{addressId},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="name != null">#{name},</if>
+            <if test="genderId != null">#{genderId},</if>
+            <if test="interCode != null">#{interCode},</if>
+            <if test="addressName != null">#{addressName},</if>
+            <if test="houseNumber != null">#{houseNumber},</if>
+            <if test="latitude != null">#{latitude},</if>
+            <if test="longitude != null">#{longitude},</if>
+            <if test="addressSource != null">#{addressSource},</if>
+            <if test="adminList != null">#{adminList},</if>
+            <if test="international != null">#{international},</if>
+            <if test="extra != null">#{extra},</if>
+            <if test="structType != null">#{structType},</if>
+            <if test="addressLocationEncrypt != null">#{addressLocationEncrypt},</if>
+            <if test="buildingNumberEncrypt != null">#{buildingNumberEncrypt},</if>
+            <if test="unitNumberEncrypt != null">#{unitNumberEncrypt},</if>
+            <if test="phoneEncrypt != null">#{phoneEncrypt},</if>
+            <if test="addressDetail != null">#{addressDetail},</if>
+            <if test="valid != null">#{valid},</if>
+            <if test="ctime != null">#{ctime},</if>
+            <if test="utime != null">#{utime},</if>
+            <if test="bizLine != null">#{bizLine},</if>
+            <if test="customerType != null">#{customerType},</if>
+            <if test="region != null">#{region},</if>
+            <if test="detailsV2Encrypt != null">#{detailsV2Encrypt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateExtraById">
+        UPDATE user_address_snapshot
+        SET extra = #{extra}, utime = #{utime}
+        WHERE id = #{id}
+    </update>
+
+    <select id="selectBySnapshotCode" parameterType="java.lang.String" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM user_address_snapshot
+        WHERE address_snapshot_code = #{snapshotCode}
+        AND valid = 1;
+    </select>
+
+    <select id="selectBySnapshotCodes"
+            resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM user_address_snapshot
+        WHERE address_snapshot_code IN
+        <foreach collection="snapshotCodes" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+        AND valid = 1;
+    </select>
+
+    <select id="selectByExample" parameterType="com.sankuai.sailortrade.address.dao.domain.UserAddressSnapshotExample" resultMap="BaseResultMap">
+        SELECT
+        <if test="distinct">
+            DISTINCT
+        </if>
+        <include refid="Base_Column_List" />
+        FROM user_address_snapshot
+        <if test="_parameter != null">
+            <include refid="Example_Where_Clause" />
+        </if>
+        <if test="orderByClause != null">
+            ORDER BY ${orderByClause}
+        </if>
+    </select>
+    <sql id="Example_Where_Clause">
+        <where>
+            <foreach collection="oredCriteria" item="criteria" separator="or">
+                <if test="criteria.valid">
+                    <trim prefix="(" suffix=")" prefixOverrides="and">
+                        <foreach collection="criteria.criteria" item="criterion">
+                            <choose>
+                                <when test="criterion.noValue">
+                                    AND ${criterion.condition}
+                                </when>
+                                <when test="criterion.singleValue">
+                                    AND ${criterion.condition} #{criterion.value}
+                                </when>
+                                <when test="criterion.betweenValue">
+                                    AND ${criterion.condition} #{criterion.value} AND #{criterion.secondValue}
+                                </when>
+                                <when test="criterion.listValue">
+                                    AND ${criterion.condition}
+                                    <foreach collection="criterion.value" item="listItem" open="(" close=")" separator=",">
+                                        #{listItem}
+                                    </foreach>
+                                </when>
+                            </choose>
+                        </foreach>
+                    </trim>
+                </if>
+            </foreach>
+        </where>
+    </sql>
+
+</mapper>

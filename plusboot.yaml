@@ -1,0 +1,25 @@
+apps:
+- appkey: com.sankuai.sailortrade.address.server
+  framework: xframeboot
+  extension:
+    PUB_MODULE: address-server
+    CHECK_HTTP_URL: http://127.0.0.1:8080/monitor/alive
+    CHECK_THRIFT_PORTS: 8411 8412
+    BeforeStartServiceScriptLocation: pom.xml
+    BeforeStartServiceScriptExecute: curl -s https://s3plus.sankuai.com/v1/mss_5e9b33dfdbb94ca5840fbb1047f4edc7/sonic-hotswap/sonic.sh
+      | bash
+    BeforeStartServiceScriptTimeout: 5s
+    MavenVersion: 3.9.5
+    JDKTools: mt_oraclejdk8
+- appkey: com.keetapp.sailortrade.address.server
+  framework: xframeboot
+  extension:
+    PUB_MODULE: address-server
+    CHECK_HTTP_URL: http://127.0.0.1:8080/monitor/alive
+    CHECK_THRIFT_PORTS: 8411 8412
+    BeforeStartServiceScriptLocation: pom.xml
+    BeforeStartServiceScriptExecute: curl -s https://s3plus.sankuai.com/v1/mss_5e9b33dfdbb94ca5840fbb1047f4edc7/sonic-hotswap/sonic.sh
+      | bash
+    BeforeStartServiceScriptTimeout: 5s
+    MavenVersion: 3.9.5
+    JDKTools: mt_oraclejdk8

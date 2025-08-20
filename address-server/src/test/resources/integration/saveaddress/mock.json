@@ -1,0 +1,25 @@
+{
+  "lion": {
+    "iter2PhoneZeroReplaceMap": "{\"966\":{\"len\":10,\"ignoreLen\":false}}"
+  },
+  "mafka": {
+    "sendAsyncMessage": [
+      {
+        "args": [
+          "any()",
+          "any()",
+          "any()"
+        ],
+        "result": [
+          {
+            "@type": "com.meituan.mafka.client.producer.ProducerResult",
+            "producerStatus": "SEND_OK",
+            "messageID": "messageID",
+            "clusterName": "MockCluster",
+            "traceId": "-1"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "userAddress": {
+    "genderId": 1,
+    "addressSource": 2,
+    "phone": "0123456789",
+    "latitude": "22.3193039",
+    "extra": "{\"scenes\":1,\"locale\":\"zh-HK\",\"mapPoiId\":\"ChIJD5gyo-3iAzQRfMnq27qzivA\",\"mapSource\":\"google\",\"mapPoiType\":0,\"remark\":\"\",\"addressStruct\":{\"province\":\"香港\",\"subDistrict\":\"\",\"street\":\"香港aaa\",\"streetNumber\":\"qq\",\"premise\":\"香港\",\"hasRawStreet\":false,\"hasRawStreetNumber\":false},\"deliveryType\":0,\"deliveryLocationType\":1}",
+    "name": "444",
+    "buildingNumber": "5",
+    "unitNumber": "6",
+    "addressLocation": "qq 香港aaa,香港",
+    "addressName": "香港",
+    "interCode": "966",
+    "longitude": "114.1693611",
+    "imgs":["url1","url2"],
+    "labelType": 99,
+    "customLabelName": "公司xxxx"
+  },
+  "checkDistanceFlag": 0,
+  "userLatitude": 40.007341,
+  "userLongitude": 116.480203,
+  "mansionChange": false,
+  "operateType": 1
+}

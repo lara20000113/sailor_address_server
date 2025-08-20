@@ -1,0 +1,38 @@
+# web服务端口号
+server.port: 8080
+management:
+  endpoints:
+    web:
+      base-path: /monitor
+      path-mapping:
+        health: /alive
+
+spring:
+  profiles:
+    active: '@active-profile@'
+
+# Zebra属性配置
+zebra:
+#  jdbcRef: xxx # jdbcRef配置, 通过profile隔离
+  extraJdbcUrlParams: "useSSL=true&useAffectedRows=true" # https://km.sankuai.com/page/241616462
+  sqlSessionFactory:
+    typeAliasesPackage: com.sankuai.sailortrade.address.dao.domain
+    plugins:
+      - className: com.github.pagehelper.PageInterceptor
+        properties:
+          helperDialect: mysql # 数据库方言配置，默认为mysql。当使用其他数据库时请对应修改，例如：PostgreSQL数据库配置为postgresql、DB2数据配置db2等。
+  zebraMapperScannerConfigurer:
+    basePackage: com.sankuai.sailortrade.address.dao.mapper
+  lazy-init: false
+  initRemoteRegion: true
+i18n_appkey_com_sankuai_order_trade_datacenter: com.sankuai.order.trade.datacenter
+i18n_appkey_com_sankuai_sailortrade_address: com.sankuai.sailortrade.address
+i18n_appkey_com_sankuai_sailorscm_fence_query: com.sankuai.sailorscm.fence.query
+i18n_appkey_com_sankuai_sailortrade_address_server: com.sankuai.sailortrade.address.server
+i18n_appkey_com_sankuai_tokenization_service_hongkong: com.sankuai.tokenization.service.hongkong
+i18n_appkey_com_sankuai_conch_certify_token: com.sankuai.conch.certify.token
+i18n_appkey_com_sankuai_sailorcrm_gis: com.sankuai.sailorcrm.gis
+i18n_appkey_com_sankuai_osgexhibition_portal: com.sankuai.osgexhibition.portal
+i18n_appkey_com_sankuai_sailordelivery_lbs_server: com.sankuai.sailordelivery.lbs.server
+i18n_appkey_com_sankuai_wmriskvirbius_oversea_virbiuspoi: com.sankuai.wmriskvirbius.oversea.virbiuspoi
+i18n_appkey_com_sankuai_mafka_castle_waimaihk: com.sankuai.mafka.castle.waimaihk

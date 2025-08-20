@@ -1,0 +1,48 @@
+#日志配置
+logging:
+  level:
+    com.sankuai.sailortrade.address.dao: debug
+
+spring:
+  autoconfigure:
+    exclude:
+      - com.meituan.xframe.config.ConfigAutoConfiguration
+      - com.meituan.xframe.boot.mcc.autoconfigure.MccAutoConfiguration
+  main:
+    allow-bean-definition-overriding:  true
+
+redis.enabled: false
+squirrel.enabled: false
+mafka.enabled: false
+lion.enabled: false
+kms.keyEnabled: false
+token.enabled: false
+readiness.check.enabled: false
+thrift.enabled: false
+  
+
+
+mafka-producer-mock:
+  mapper:
+    testProducer: test_topic
+    riskControlProducer: canyinrc_virbius_waimai_content_audit_listener_oversea
+
+
+zebra:
+  dynamic:
+    sqlSessionFactory:
+      typeAliasesPackage: com.sankuai.sailortrade.address.dao.domain
+    zebraMapperScannerConfigurer:
+      basePackage: com.sankuai.sailortrade.address.dao.mapper
+
+i18n:
+  projectId: 3
+  namespaceId: lekefowyxk
+  apiKey: cb1575a166f345489d543674572915f6
+
+sailor:
+  mock:
+    squirrel: true
+    cellar: true
+    config: true
+    thrift: true

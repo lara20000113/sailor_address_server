@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sankuai.sailortrade.address.dao.mapper.extend.ShopAddressExtendMapper">
+    <resultMap id="BaseResultMap" type="com.sankuai.sailortrade.address.dao.domain.ShopAddress">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="shop_id" jdbcType="BIGINT" property="shopId" />
+        <result column="address_name" jdbcType="VARCHAR" property="addressName" />
+        <result column="second_city_id" jdbcType="INTEGER" property="secondCityId" />
+        <result column="third_city_id" jdbcType="INTEGER" property="thirdCityId" />
+        <result column="latitude" jdbcType="VARCHAR" property="latitude" />
+        <result column="longitude" jdbcType="VARCHAR" property="longitude" />
+        <result column="extra" jdbcType="CHAR" property="extra" />
+        <result column="ctime" jdbcType="BIGINT" property="ctime" />
+        <result column="utime" jdbcType="BIGINT" property="utime" />
+        <result column="valid" jdbcType="BIT" property="valid" />
+        <result column="first_city_id" jdbcType="INTEGER" property="firstCityId" />
+        <result column="source" jdbcType="TINYINT" property="source" />
+        <result column="region" jdbcType="VARCHAR" property="region" />
+        <result column="post_code" jdbcType="VARCHAR" property="postCode" />
+    </resultMap>
+
+    <select id="selectShopIdsByPoint"  parameterType="java.util.Map" resultType="java.lang.Long">
+        SELECT
+        shop_id
+        FROM
+        shop_address
+        WHERE
+        ST_Contains(
+        ST_PolygonFromText(
+        #{polygon}
+        ),
+        POINT(longitude, latitude)
+        )
+        <if test="cityId !=null and cityId !=0">
+            AND second_city_id = #{cityId}
+        </if>
+    </select>
+
+    <select id="getMinAndMaxIds" resultType="com.sankuai.sailortrade.address.dao.domain.IdMinAndMaxValue">
+        select min(id) as min, max(id) as max
+        from shop_address where valid=1
+    </select>
+
+</mapper>

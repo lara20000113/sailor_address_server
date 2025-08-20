@@ -1,0 +1,33 @@
+{
+  "paramsChangedDic": {
+    "streetName": 0,
+    "streetNumber": 0,
+    "block": 1
+  },
+  "userLongitude": "-47.8755411",
+  "saveScene": 1,
+  "poiId": "",
+  "userLatitude": "-15.7983393",
+  "mansionChange": false,
+  "operateType": 1,
+  "userAddress": {
+    "addressSource": 1,
+    "imgs": ["url1","url2"],
+    "detailsV2": "{\"streetName\":\"sssssss\",\"block\":\"v block\",\"streetNumber\":\"\",\"additionalDirection\":\"addion\"}",
+    "phone": "13511853788",
+    "labelType": 0,
+    "customLabelName": "",
+    "extra": "{\"paramsSkipList\": [\"streetNumber\",\"block\"],\"scenes\":1,\"locale\":\"en\",\"mapPoiId\":\"ChIJy5qIVN2Fzz8Rn_lForEMwv4\",\"mapSource\":\"google\",\"mapPoiType\":1,\"remark\":\"\",\"addressStruct\":{\"id\":\"ChIJy5qIVN2Fzz8Rn_lForEMwv4\",\"city\":\"Al Kuwayt\",\"name\":\"9XGJ+QRF, Al Haka St, Al Kuwayt, Kuwait\",\"source\":\"google\",\"street\":\"Al Haka Street\",\"address\":\"9XGJ+QRF, Al Haka St, Al Kuwayt, Kuwait\",\"country\":\"Kuwait\",\"premise\":\"\",\"distance\":\"64\",\"district\":\"Sharq\",\"plusCode\":\"9XGJ+QRF\",\"province\":\"Al Asimah Governate\",\"viewport\":\"{\\\"southwest\\\":\\\"47.9807099197085,29.3755909197085\\\",\\\"northeast\\\":\\\"47.9834078802915,29.3782888802915\\\"}\",\"postalCode\":\"\",\"subPremise\":\"\",\"subDistrict\":\"\",\"neighborhood\":\"\",\"streetNumber\":\"\",\"countryShortName\":\"KW\",\"provinceShortName\":\"Al Asimah Governate\"},\"deliveryType\":0,\"deliveryLocationType\":0}",
+    "interCode": "86",
+    "longitude": "-47.8755411",
+    "latitude": "-15.7983393",
+    "addressName": "巴西",
+    "addressDetail": "",
+    "addressId":null,
+    "structType": 2,
+    "name": "H2N131213594",
+    "addressLocation": "f,103 Street,Sharq,Al Kuwayt,Kuwait"
+  },
+  "bizLine": "kfood",
+  "checkDistanceFlag": 0
+}

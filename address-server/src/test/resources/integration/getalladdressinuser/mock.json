@@ -1,0 +1,14 @@
+{
+  "lion": {
+    "labelType2Icon": "{\"1\":\"https://p0.meituan.net/ingee/fdd59638d3f3a21ff668c040906228c51175.png\",\"2\":\"https://p0.meituan.net/ingee/963d5ed93908f66e71f1c07ba54a99cb1287.png\",\"3\":\"https://p0.meituan.net/ingee/2ee33a440a25dd68bab67aeefc26e56b1579.png\",\"99\":\"https://p0.meituan.net/ingee/5930aa8260d607a42e33ce0900440c461680.png\"}",
+    "labelType2IconKeeta3_0": "{\"1\":\"https://p0.meituan.net/picturesupload/0d8f97046cc48fc466356013650691ea735.png\",\"2\":\"https://p0.meituan.net/picturesupload/bf724fc0fb37014d64b8b6b8497c7776639.png\",\"3\":\"https://p0.meituan.net/picturesupload/06de2e2e90b76860014626fe525f7d6e1123.png\",\"99\":\"https://p0.meituan.net/picturesupload/629bc95a7ff797854031302953922cdd536.png\"}"
+  },
+  "com.sankuai.inf.pki.cert.service.MtTlsService": {
+    "init": {
+      "return": null
+    },
+    "getMtTrustStoreFromDisk": {
+      "return": null
+    }
+  }
+}

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE generatorConfiguration PUBLIC "-//mybatis.org//DTD MyBatis Generator Configuration 1.0//EN"
+        "http://mybatis.org/dtd/mybatis-generator-config_1_0.dtd">
+
+<generatorConfiguration>
+    <context id="MybatisGenerator" targetRuntime="MyBatis3">
+
+        <plugin type="com.meituan.xframe.mybatis.generator.plugins.BatchInsertPlugin"/>
+        <plugin type="com.meituan.xframe.mybatis.generator.plugins.LombokPlugin"/>
+
+        <!--覆盖生成XML文件-->
+        <plugin type="org.mybatis.generator.plugins.UnmergeableXmlMappersPlugin" />
+        <commentGenerator type="com.meituan.xframe.mybatis.generator.internal.DatabaseCommentGenerator" >
+            <property name="suppressDate" value="true"/>
+            <property name="suppressAllComments" value="true"/>
+            <property name="javaFileEncoding" value="UTF-8"/>
+        </commentGenerator>
+
+        <!--TODO: 替换成自己数据库的jdbcRef -->
+        <zebra jdbcRef="sailortrade_usercenter_test"/>
+
+
+        <!-- 默认false，把JDBC DECIMAL 和 NUMERIC 类型解析为 Integer，为 true时把JDBC DECIMAL 和
+       NUMERIC 类型解析为java.math.BigDecimal -->
+        <javaTypeResolver>
+            <property name="forceBigDecimals" value="true"/>
+            <!-- This property is used to specify whether MyBatis Generator should force the use of JSR-310 data types for DATE, TIME,
+            and TIMESTAMP fields, rather than using java.util.Date -->
+            <property name="useJSR310Types" value="true"/>
+        </javaTypeResolver>
+
+        <!--load targetProject from properties-->
+        <javaModelGenerator targetPackage="com.sankuai.sailortrade.address.dao.domain" targetProject="src/main/java">
+            <property name="enableSubPackages" value="true"/>
+            <property name="trimStrings" value="true"/>
+        </javaModelGenerator>
+
+        <!--load targetProject from properties-->
+        <!--    <javaClientGenerator type="ANNOTATEDMAPPER" targetPackage="com.sankuai.sailortrade.address.dao.mapper"  targetProject="src/main/java">-->
+        <!--        <property name="enableSubPackages" value="true" />-->
+        <!--    </javaClientGenerator>-->
+        <sqlMapGenerator targetPackage="com.sankuai.sailortrade.address.dao.mapper" targetProject="src/main/resources">
+            <property name="enableSubPackages" value="true"/>
+        </sqlMapGenerator>
+
+
+        <!--load targetProject from properties-->
+        <javaClientGenerator type="XMLMAPPER" targetPackage="com.sankuai.sailortrade.address.dao.mapper"
+                             targetProject="src/main/java">
+            <property name="enableSubPackages" value="true"/>
+        </javaClientGenerator>
+
+        <!-- TODO: 修改成你要生成的数据库表名 -->
+
+        <table tableName="history_order_address_mapping" domainObjectName="HistoryOrderAddressMapping">
+            <generatedKey column="id" sqlStatement="JDBC" identity="true"/>
+        </table>
+
+
+    </context>
+</generatorConfiguration>

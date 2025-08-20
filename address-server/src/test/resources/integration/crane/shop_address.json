@@ -1,0 +1,21 @@
+{
+  "shopAddress": {
+    "shopId": 187015,
+    "addressName": "R. Tabatinguera, 470 - Histórico de, São Paulo - SP, 01020-000巴西",
+    "latitude": "-23.5522961",
+    "longitude": "-46.6284389",
+    "secondCityId": 102302389,
+    "thirdCityId": 0,
+    "extra": {
+      "addressNameI18n": {
+        "en": "São Paulo, State of São Paulo, Brazil",
+        "pt-BR": "R. Tabatinguera, 470 - Histórico de, São Paulo - SP, 01020-000巴西",
+        "default": "R. Tabatinguera, 470 - Histórico de, São Paulo - SP, 01020-000巴西"
+      }
+    },
+    "firstCityId": 102300012,
+    "source": 1,
+    "region": "BR",
+    "postCode": "04545-666"
+  }
+}

@@ -1,0 +1,22 @@
+user_address:
+  - id: 4698
+    user_id: 10000000001084
+    name: 'Wpy'
+    gender_id: 0
+    inter_code: 852
+    address_location: '55hao Saiwan,Sai Wan,Hong Kong'
+    latitude: 22.2893068
+    longitude: 114.1369716
+    address_source: 1
+    admin_list: '[{"name":"810000","level":1},{"name":"810001","level":2},{"name":"8100015","level":3}]'
+    international: '{"r":"HK","t":"GMT+08:00","l":"zh-HK"}'
+    extra: {"imgs": [], "locale": "en", "remark": "", "scenes": 11, "mapPoiId": "ChIJn3iR9ccABDQRs-a1HxFPjjs", "labelType": 3, "mapSource": "google", "mapPoiType": 1, "deliveryType": 0, "addressStruct": {"id": "ChIJn3iR9ccABDQRs-a1HxFPjjs", "city": "Kowloon", "name": "31 Argyle St, Mong Kok, Hong Kong", "source": "google", "street": "Argyle Street", "address": "31 Argyle St, Mong Kok, Hong Kong", "country": "中国", "premise": "", "distance": "0", "district": "", "plusCode": "", "province": "Hong Kong", "viewport": "{\"southwest\":\"114.1664250197085,22.3179270197085\",\"northeast\":\"114.1691229802915,22.3206249802915\"}", "postalCode": "", "subPremise": "", "subDistrict": "Mong Kok", "hasRawStreet": true, "neighborhood": "", "streetNumber": "31", "hasRawStreetNumber": true}, "customLabelName": "", "deliveryLocationType": 0}
+    last_use_time: 0
+    valid: 1
+    phone_token: 11000_Ii3mVxYV0QgH4I5I5thTbEDlCpIZoDudvrSf1yO2xvw=0010
+    unit_number_encrypt: AwQAAABJAgAAAAI7muCQAAAAPOC7tOZswXev4CM9ME0iLzj5Jm5MyVFgR2yLuJuvq8b2R5WlwuCmgN72w8618161PsO4Stx/INKKmj1NzwAAAB6sCdhf/7YVofa+LZ8U67P6bw8IwrXh6XQ+92Eaxmw=
+    phone_encrypt: AwQAAABJAgAAAAI7mt18AAAAPAAt8+NZ7j2W6O6gdNWzusPpvoVTTR3kHL0vcRENhwJdV8VhO5JcgjBa8JX0BetPiJqL/YnCNKpqPaKs2wAAACRdKXRs4VL1pgxL+V8UmF8ORA+rspLfRWACvEKSutiLtGKiiok=
+    struct_type: 0
+    address_detail:
+
+

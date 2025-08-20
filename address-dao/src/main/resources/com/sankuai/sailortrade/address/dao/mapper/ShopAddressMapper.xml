@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sankuai.sailortrade.address.dao.mapper.ShopAddressMapper">
+  <resultMap id="BaseResultMap" type="com.sankuai.sailortrade.address.dao.domain.ShopAddress">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="shop_id" jdbcType="BIGINT" property="shopId" />
+    <result column="address_name" jdbcType="VARCHAR" property="addressName" />
+    <result column="second_city_id" jdbcType="INTEGER" property="secondCityId" />
+    <result column="third_city_id" jdbcType="INTEGER" property="thirdCityId" />
+    <result column="latitude" jdbcType="VARCHAR" property="latitude" />
+    <result column="longitude" jdbcType="VARCHAR" property="longitude" />
+    <result column="extra" jdbcType="CHAR" property="extra" />
+    <result column="ctime" jdbcType="BIGINT" property="ctime" />
+    <result column="utime" jdbcType="BIGINT" property="utime" />
+    <result column="valid" jdbcType="BIT" property="valid" />
+    <result column="first_city_id" jdbcType="INTEGER" property="firstCityId" />
+    <result column="source" jdbcType="TINYINT" property="source" />
+    <result column="region" jdbcType="VARCHAR" property="region" />
+    <result column="post_code" jdbcType="VARCHAR" property="postCode" />
+  </resultMap>
+  <sql id="Example_Where_Clause">
+    <where>
+      <foreach collection="oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause">
+    <where>
+      <foreach collection="example.oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List">
+    id, shop_id, address_name, second_city_id, third_city_id, latitude, longitude, extra, 
+    ctime, utime, valid, first_city_id, source, region, post_code
+  </sql>
+  <select id="selectByExample" parameterType="com.sankuai.sailortrade.address.dao.domain.ShopAddressExample" resultMap="BaseResultMap">
+    select
+    <if test="distinct">
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from shop_address
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null">
+      order by ${orderByClause}
+    </if>
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from shop_address
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from shop_address
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.sankuai.sailortrade.address.dao.domain.ShopAddressExample">
+    delete from shop_address
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.sankuai.sailortrade.address.dao.domain.ShopAddress" useGeneratedKeys="true">
+    insert into shop_address (shop_id, address_name, second_city_id, 
+      third_city_id, latitude, longitude, 
+      extra, ctime, utime, valid, 
+      first_city_id, source, region, post_code)
+    values (#{shopId,jdbcType=BIGINT}, #{addressName,jdbcType=VARCHAR}, #{secondCityId,jdbcType=INTEGER}, 
+      #{thirdCityId,jdbcType=INTEGER}, #{latitude,jdbcType=VARCHAR}, #{longitude,jdbcType=VARCHAR}, 
+      #{extra,jdbcType=CHAR}, #{ctime,jdbcType=BIGINT}, #{utime,jdbcType=BIGINT}, #{valid,jdbcType=BIT}, 
+      #{firstCityId,jdbcType=INTEGER}, #{source,jdbcType=TINYINT}, #{region,jdbcType=VARCHAR}, #{postCode,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.sankuai.sailortrade.address.dao.domain.ShopAddress" useGeneratedKeys="true">
+    insert into shop_address
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="shopId != null">
+        shop_id,
+      </if>
+      <if test="addressName != null">
+        address_name,
+      </if>
+      <if test="secondCityId != null">
+        second_city_id,
+      </if>
+      <if test="thirdCityId != null">
+        third_city_id,
+      </if>
+      <if test="latitude != null">
+        latitude,
+      </if>
+      <if test="longitude != null">
+        longitude,
+      </if>
+      <if test="extra != null">
+        extra,
+      </if>
+      <if test="ctime != null">
+        ctime,
+      </if>
+      <if test="utime != null">
+        utime,
+      </if>
+      <if test="valid != null">
+        valid,
+      </if>
+      <if test="firstCityId != null">
+        first_city_id,
+      </if>
+      <if test="source != null">
+        source,
+      </if>
+      <if test="region != null">
+        region,
+      </if>
+      <if test="postCode != null">
+        post_code,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="shopId != null">
+        #{shopId,jdbcType=BIGINT},
+      </if>
+      <if test="addressName != null">
+        #{addressName,jdbcType=VARCHAR},
+      </if>
+      <if test="secondCityId != null">
+        #{secondCityId,jdbcType=INTEGER},
+      </if>
+      <if test="thirdCityId != null">
+        #{thirdCityId,jdbcType=INTEGER},
+      </if>
+      <if test="latitude != null">
+        #{latitude,jdbcType=VARCHAR},
+      </if>
+      <if test="longitude != null">
+        #{longitude,jdbcType=VARCHAR},
+      </if>
+      <if test="extra != null">
+        #{extra,jdbcType=CHAR},
+      </if>
+      <if test="ctime != null">
+        #{ctime,jdbcType=BIGINT},
+      </if>
+      <if test="utime != null">
+        #{utime,jdbcType=BIGINT},
+      </if>
+      <if test="valid != null">
+        #{valid,jdbcType=BIT},
+      </if>
+      <if test="firstCityId != null">
+        #{firstCityId,jdbcType=INTEGER},
+      </if>
+      <if test="source != null">
+        #{source,jdbcType=TINYINT},
+      </if>
+      <if test="region != null">
+        #{region,jdbcType=VARCHAR},
+      </if>
+      <if test="postCode != null">
+        #{postCode,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.sankuai.sailortrade.address.dao.domain.ShopAddressExample" resultType="java.lang.Long">
+    select count(*) from shop_address
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map">
+    update shop_address
+    <set>
+      <if test="record.id != null">
+        id = #{record.id,jdbcType=BIGINT},
+      </if>
+      <if test="record.shopId != null">
+        shop_id = #{record.shopId,jdbcType=BIGINT},
+      </if>
+      <if test="record.addressName != null">
+        address_name = #{record.addressName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.secondCityId != null">
+        second_city_id = #{record.secondCityId,jdbcType=INTEGER},
+      </if>
+      <if test="record.thirdCityId != null">
+        third_city_id = #{record.thirdCityId,jdbcType=INTEGER},
+      </if>
+      <if test="record.latitude != null">
+        latitude = #{record.latitude,jdbcType=VARCHAR},
+      </if>
+      <if test="record.longitude != null">
+        longitude = #{record.longitude,jdbcType=VARCHAR},
+      </if>
+      <if test="record.extra != null">
+        extra = #{record.extra,jdbcType=CHAR},
+      </if>
+      <if test="record.ctime != null">
+        ctime = #{record.ctime,jdbcType=BIGINT},
+      </if>
+      <if test="record.utime != null">
+        utime = #{record.utime,jdbcType=BIGINT},
+      </if>
+      <if test="record.valid != null">
+        valid = #{record.valid,jdbcType=BIT},
+      </if>
+      <if test="record.firstCityId != null">
+        first_city_id = #{record.firstCityId,jdbcType=INTEGER},
+      </if>
+      <if test="record.source != null">
+        source = #{record.source,jdbcType=TINYINT},
+      </if>
+      <if test="record.region != null">
+        region = #{record.region,jdbcType=VARCHAR},
+      </if>
+      <if test="record.postCode != null">
+        post_code = #{record.postCode,jdbcType=VARCHAR},
+      </if>
+    </set>
+    <if test="example != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map">
+    update shop_address
+    set id = #{record.id,jdbcType=BIGINT},
+      shop_id = #{record.shopId,jdbcType=BIGINT},
+      address_name = #{record.addressName,jdbcType=VARCHAR},
+      second_city_id = #{record.secondCityId,jdbcType=INTEGER},
+      third_city_id = #{record.thirdCityId,jdbcType=INTEGER},
+      latitude = #{record.latitude,jdbcType=VARCHAR},
+      longitude = #{record.longitude,jdbcType=VARCHAR},
+      extra = #{record.extra,jdbcType=CHAR},
+      ctime = #{record.ctime,jdbcType=BIGINT},
+      utime = #{record.utime,jdbcType=BIGINT},
+      valid = #{record.valid,jdbcType=BIT},
+      first_city_id = #{record.firstCityId,jdbcType=INTEGER},
+      source = #{record.source,jdbcType=TINYINT},
+      region = #{record.region,jdbcType=VARCHAR},
+      post_code = #{record.postCode,jdbcType=VARCHAR}
+    <if test="example != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.sankuai.sailortrade.address.dao.domain.ShopAddress">
+    update shop_address
+    <set>
+      <if test="shopId != null">
+        shop_id = #{shopId,jdbcType=BIGINT},
+      </if>
+      <if test="addressName != null">
+        address_name = #{addressName,jdbcType=VARCHAR},
+      </if>
+      <if test="secondCityId != null">
+        second_city_id = #{secondCityId,jdbcType=INTEGER},
+      </if>
+      <if test="thirdCityId != null">
+        third_city_id = #{thirdCityId,jdbcType=INTEGER},
+      </if>
+      <if test="latitude != null">
+        latitude = #{latitude,jdbcType=VARCHAR},
+      </if>
+      <if test="longitude != null">
+        longitude = #{longitude,jdbcType=VARCHAR},
+      </if>
+      <if test="extra != null">
+        extra = #{extra,jdbcType=CHAR},
+      </if>
+      <if test="ctime != null">
+        ctime = #{ctime,jdbcType=BIGINT},
+      </if>
+      <if test="utime != null">
+        utime = #{utime,jdbcType=BIGINT},
+      </if>
+      <if test="valid != null">
+        valid = #{valid,jdbcType=BIT},
+      </if>
+      <if test="firstCityId != null">
+        first_city_id = #{firstCityId,jdbcType=INTEGER},
+      </if>
+      <if test="source != null">
+        source = #{source,jdbcType=TINYINT},
+      </if>
+      <if test="region != null">
+        region = #{region,jdbcType=VARCHAR},
+      </if>
+      <if test="postCode != null">
+        post_code = #{postCode,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.sankuai.sailortrade.address.dao.domain.ShopAddress">
+    update shop_address
+    set shop_id = #{shopId,jdbcType=BIGINT},
+      address_name = #{addressName,jdbcType=VARCHAR},
+      second_city_id = #{secondCityId,jdbcType=INTEGER},
+      third_city_id = #{thirdCityId,jdbcType=INTEGER},
+      latitude = #{latitude,jdbcType=VARCHAR},
+      longitude = #{longitude,jdbcType=VARCHAR},
+      extra = #{extra,jdbcType=CHAR},
+      ctime = #{ctime,jdbcType=BIGINT},
+      utime = #{utime,jdbcType=BIGINT},
+      valid = #{valid,jdbcType=BIT},
+      first_city_id = #{firstCityId,jdbcType=INTEGER},
+      source = #{source,jdbcType=TINYINT},
+      region = #{region,jdbcType=VARCHAR},
+      post_code = #{postCode,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <insert id="batchInsert" keyColumn="id" keyProperty="id" parameterType="map" useGeneratedKeys="true">
+    insert into shop_address
+    (shop_id, address_name, second_city_id, third_city_id, latitude, longitude, extra, 
+      ctime, utime, valid, first_city_id, source, region, post_code)
+    values
+    <foreach collection="list" item="item" separator=",">
+      (#{item.shopId,jdbcType=BIGINT}, #{item.addressName,jdbcType=VARCHAR}, #{item.secondCityId,jdbcType=INTEGER}, 
+        #{item.thirdCityId,jdbcType=INTEGER}, #{item.latitude,jdbcType=VARCHAR}, #{item.longitude,jdbcType=VARCHAR}, 
+        #{item.extra,jdbcType=CHAR}, #{item.ctime,jdbcType=BIGINT}, #{item.utime,jdbcType=BIGINT}, 
+        #{item.valid,jdbcType=BIT}, #{item.firstCityId,jdbcType=INTEGER}, #{item.source,jdbcType=TINYINT},
+      #{item.region,jdbcType=VARCHAR}, #{item.postCode,jdbcType=VARCHAR})
+    </foreach>
+  </insert>
+</mapper>

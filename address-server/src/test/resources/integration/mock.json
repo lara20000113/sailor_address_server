@@ -1,0 +1,31 @@
+{
+  "thrift": {
+    "WmOpenCityService.getParentCityIds": [
+      {
+        "args": ["any()"],
+        "result": [{"510100": [810000]}]
+      }
+    ]
+  },
+  "squirrel":{
+    "add": [
+      {
+        "args": ["any()", "any()", "any()"],
+        "result": [true]
+      }
+    ],
+    "compareAndDelete": [
+      {
+        "args": ["any()", "any()"],
+        "result": [true]
+      }
+    ],
+    "compareAndSet": [
+      {
+        "args": ["any()", "any()", "any()", "any()"],
+        "result": [true]
+      }
+    ]
+  },
+  "lion": {}
+}

@@ -1,0 +1,58 @@
+#日志配置
+logging:
+  level.com.sankuai.sailortrade.address.dao.mapper: debug # 打印mybatis的sql日志
+
+zebra:
+  jdbcRef: sailortradeeu_usercenter_eu_test # TODO 替换为自己test环境的jdbcRef
+
+
+i18n:
+  projectId: 3
+  namespaceId: lekefowyxk
+  apiKey: cb1575a166f345489d543674572915f6
+
+mafka:
+  producer:
+    - producerName: riskControlProducer
+      appkey: com.sankuai.wmriskvirbius.oversea.proxy
+      namespace: waimai
+      topic: canyinrc_virbius_waimai_content_audit_listener_oversea
+      open-hook: false
+#    - producerName: cAddressHistorySyncResultProcessor
+#      appkey: com.sankuai.sailortrade.address.server
+#      namespace: com.sankuai.mafka.castle.daojiacommon
+#      topic: c_address_history_sync_result
+#      open-hook: false
+#    - producerName: dAddressHistorySyncResultProcessor
+#      appkey: com.sankuai.sailortrade.address.server
+#      namespace: com.sankuai.mafka.castle.daojiacommon
+#      topic: d_address_history_sync_result
+#      open-hook: false
+  consumer:
+    - namespace: waimai
+      topic: canyinrc_virbius_waimai_content_audit_notifier_oversea
+      group: sailor_address_risk_group_eu
+      listener: com.sankuai.sailortrade.address.server.mafka.consumer.AddressRiskControlConsumer
+      className: java.lang.String
+    - namespace: waimai
+      topic: sailor_trade_order_status_eu
+      group: address_group_eu
+      listener: com.sankuai.sailortrade.address.server.mq.OrderEventConsumer
+      className: java.lang.String
+#    - namespace: com.sankuai.mafka.castle.daojiacommon
+#      topic: d_address_history_sync
+#      group: d_address_history_sync_consume_group
+#      listener: com.sankuai.sailortrade.address.server.mafka.consumer.DAddressHistorySyncConsumer
+#      className: java.lang.String
+#    - namespace: common
+#      topic: osg.order.notifycenter.osgorder.change
+#      group: com.sankuai.sailortrade.address.server
+#      listener: com.sankuai.sailortrade.address.server.mafka.consumer.KeemartOrderFinishTimeConsumer
+#      className: java.lang.String
+
+
+cellar:
+  remoteAppKey: com.sankuai.cellar.inf.testkeetapp
+  localAppKey: com.keetapp.sailortrade.address.server
+
+user_address_and_snapshot_add_admin_list: eu_user_address_and_snapshot_add_admin_list

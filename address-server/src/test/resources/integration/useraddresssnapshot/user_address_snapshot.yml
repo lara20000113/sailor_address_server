@@ -1,0 +1,22 @@
+user_address_snapshot:
+  - id: 4698
+    address_snapshot_code: 1
+    address_id: 1
+    user_id: 10000000001084
+    name: 'Wpy'
+    gender_id: 1
+    inter_code: 852
+    address_name: 'hongkong test'
+    latitude: 22.2893068
+    longitude: 114.1369716
+    address_source: 1
+    admin_list: '[{"name":"810000","level":1},{"name":"810001","level":2},{"name":"8100015","level":3}]'
+    international: '{"r":"HK","t":"GMT+08:00","l":"zh-HK"}'
+    extra: {}
+    valid: 1
+    unit_number_encrypt: AwQAAABJAgAAAAI7muCQAAAAPOC7tOZswXev4CM9ME0iLzj5Jm5MyVFgR2yLuJuvq8b2R5WlwuCmgN72w8618161PsO4Stx/INKKmj1NzwAAAB6sCdhf/7YVofa+LZ8U67P6bw8IwrXh6XQ+92Eaxmw=
+    phone_encrypt: AwQAAABJAgAAAAI7mt18AAAAPAAt8+NZ7j2W6O6gdNWzusPpvoVTTR3kHL0vcRENhwJdV8VhO5JcgjBa8JX0BetPiJqL/YnCNKpqPaKs2wAAACRdKXRs4VL1pgxL+V8UmF8ORA+rspLfRWACvEKSutiLtGKiiok=
+    building_number_encrypt: AwQAAABJAgAAAAI7mt18AAAAPAAt8+NZ7j2W6O6gdNWzusPpvoVTTR3kHL0vcRENhwJdV8VhO5JcgjBa8JX0BetPiJqL/YnCNKpqPaKs2wAAACRdKXRs4VL1pgxL+V8UmF8ORA+rspLfRWACvEKSutiLtGKiiok=
+    address_location_encrypt: AwQAAABJAgAAAAI7mt18AAAAPAAt8+NZ7j2W6O6gdNWzusPpvoVTTR3kHL0vcRENhwJdV8VhO5JcgjBa8JX0BetPiJqL/YnCNKpqPaKs2wAAACRdKXRs4VL1pgxL+V8UmF8ORA+rspLfRWACvEKSutiLtGKiiok=
+    struct_type: 0
+    address_detail: ' '

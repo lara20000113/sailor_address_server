@@ -1,0 +1,14 @@
+shop_address:
+  # 如果觉得好用，请收藏或则分享本站
+  - id: 15
+    shop_id: 1
+    address_name: 四川省成都市新都区方元路55号
+    second_city_id: 510100
+    third_city_id: 510114
+    latitude: '30.765271'
+    longitude: '104.062763'
+    ctime: 1673924904061
+    utime: 1673924904061
+    valid: 1
+    first_city_id: 810000
+    source: 1

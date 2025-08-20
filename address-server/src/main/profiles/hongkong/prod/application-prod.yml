@@ -1,0 +1,45 @@
+zebra:
+  jdbcRef: sailortrade_usercenter_product
+
+mafka:
+  producer:
+    - producerName: riskControlProducer
+      appkey: com.sankuai.wmriskvirbius.oversea.proxy
+      namespace: com.sankuai.mafka.castle.waimaihk
+      topic: canyinrc_virbius_waimai_content_audit_listener_oversea
+      open-hook: false
+    - producerName: cAddressHistorySyncResultProcessor
+      appkey: com.sankuai.sailortrade.address.server
+      namespace: com.sankuai.mafka.castle.waimaihk
+      topic: c_address_history_sync_result
+      open-hook: false
+    - producerName: dAddressHistorySyncResultProcessor
+      appkey: com.sankuai.sailortrade.address.server
+      namespace: com.sankuai.mafka.castle.waimaihk
+      topic: d_address_history_sync_result
+      open-hook: false
+  consumer:
+    - namespace: com.sankuai.mafka.castle.waimaihk
+      topic: canyinrc_virbius_waimai_content_audit_notifier_oversea
+      group: sailor_address_risk_group
+      listener: com.sankuai.sailortrade.address.server.mafka.consumer.AddressRiskControlConsumer
+      className: java.lang.String
+    - namespace: com.sankuai.mafka.castle.waimaihk
+      topic: sailor_trade_order_status
+      group: address_group
+      listener: com.sankuai.sailortrade.address.server.mq.OrderEventConsumer
+      className: java.lang.String
+    - namespace: com.sankuai.mafka.castle.waimaihk
+      topic: d_address_history_sync
+      group: d_address_history_sync_consume_group
+      listener: com.sankuai.sailortrade.address.server.mafka.consumer.DAddressHistorySyncConsumer
+      className: java.lang.String
+    - namespace: com.sankuai.mafka.castle.osghk
+      topic: osg.order.notifycenter.osgorder.change
+      group: com.sankuai.sailortrade.address.server
+      listener: com.sankuai.sailortrade.address.server.mafka.consumer.KeemartOrderFinishTimeConsumer
+      className: java.lang.String
+
+cellar:
+  remoteAppKey: com.sankuai.cellar.waimai.keetaaddress
+  localAppKey: com.sankuai.sailortrade.address.server

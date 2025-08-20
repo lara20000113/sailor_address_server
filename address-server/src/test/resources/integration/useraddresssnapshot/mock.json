@@ -1,0 +1,88 @@
+{
+  "thrift": {
+    "WmOpenCityService.getParentCityIds": [
+      {
+        "args": [
+          "any()"
+        ],
+        "result": [
+          {
+            "510100": [
+              810000
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "squirrel": {
+    "multiSet": [
+      {
+        "args": [
+          "any()",
+          "any()"
+        ],
+        "result": [
+          true
+        ]
+      }
+    ],
+    "multiGet": [
+      {
+        "args": [
+          "any()"
+        ],
+        "result": [
+          {
+            "@type": "java.util.HashMap"
+          }
+        ]
+      }
+    ]
+  },
+  "cellar": {
+    "batchGet": [
+      {
+        "args": [
+          "any()",
+          "any()",
+          "any()"
+        ],
+        "result": [
+          {
+            "@type": "com.taobao.tair3.client.ResultMap"
+          }
+        ]
+      }
+    ],
+    "batchGetCount": [
+      {
+        "args": [
+          "any()",
+          "any()",
+          "any()"
+        ],
+        "result": [
+          {
+            "@type": "com.taobao.tair3.client.ResultMap"
+          }
+        ]
+      }
+    ],
+    "batchPut": [
+      {
+        "args": [
+          "any()",
+          "any()",
+          "any()"
+        ],
+        "result": [
+          {
+            "@type": "com.taobao.tair3.client.ResultMap"
+          }
+        ]
+      }
+    ]
+  },
+  "lion": {}
+}
